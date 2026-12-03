@@ -1,5 +1,24 @@
 # OpenID Federation: Trust Chain 最小デモ
 
+詳細な構築・操作手順についてはNTT DATA TECHの該当記事をご覧ください。以下には記事への移管確認まで、既存の実行手順・検証上の注意事項も残しています。
+
+## 参考元
+
+- [OpenID Federation 1.0](https://openid.net/specs/openid-federation-1_0.html)
+- [第三者ソフトウェアと設計参考元](THIRD_PARTY_NOTICES.md)
+
+## 既存ソフトウェアの利用範囲
+
+Nimbus OAuth 2.0 / OpenID Connect SDK 11.38.2、Nimbus JOSE + JWT、jwt-cli 6.2.0、jq等を利用します。依存関係と出典は上記NOTICEを参照してください。
+
+## 本リポジトリでの変更・追加内容
+
+`src/main/java/local/oidf/` のTrustee・Trust Anchor・Trustorの最小実装、鍵・文書の初期化、チェーン検証、テストおよびコンテナ構成は、学習用の独立した実装です。仕様の一部を対象とするもので、完全準拠や認証を主張しません。
+
+## ライセンス
+
+第三者ソフトウェアのライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。独立した追加実装は [MIT License](LICENSE) で提供します。第三者ソフトウェアにはその元のライセンスが適用されます。
+
 ## ハンズオンの概要
 
 参加者は **Trustor（検証する側）** として、**Trustee（検証対象）** が、あらかじめ信頼している **Trust Anchor** につながることを確認します。Trustor コンテナのシェルで、文書の取得から署名検証まで操作します。
